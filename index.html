@@ -49,8 +49,8 @@
     display:flex; align-items:center; justify-content:space-between; gap:20px;
   }
   .brand{display:flex; align-items:baseline; gap:10px;}
-  .brand h1{font-size:1.3rem;}
-  .brand .sub{font-size:0.65rem; color:var(--stone); letter-spacing:0.12em; text-transform:uppercase;}
+  .brand h1{font-size:1.9rem; font-weight:600;}
+  .brand .sub{font-size:0.68rem; color:var(--stone); letter-spacing:0.12em; text-transform:uppercase;}
   nav ul{list-style:none; display:flex; gap:28px;}
   nav a{
     color:var(--charcoal); text-decoration:none; font-size:0.85rem;
@@ -76,12 +76,18 @@
   }
 
   main{max-width:1100px; margin:0 auto; padding:0 24px;}
-  section{display:none; animation:fade 0.4s ease;}
-  section.active{display:block;}
-  @keyframes fade{from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:translateY(0);}}
+  section{padding-top:20px; scroll-margin-top:80px;}
+  section + section{border-top:1px solid var(--line); margin-top:70px; padding-top:70px;}
 
   /* HERO */
-  .hero{padding:80px 0 60px; position:relative;}
+  .hero{padding:60px 0 50px; position:relative;}
+  .hero-grid{display:grid; grid-template-columns:1.15fr 0.85fr; gap:44px; align-items:center;}
+  @media (max-width:800px){.hero-grid{grid-template-columns:1fr;}}
+  .hero-photo{
+    border-radius:2px; overflow:hidden; aspect-ratio:4/5;
+    box-shadow:0 20px 50px rgba(28,27,25,0.18);
+  }
+  .hero-photo img{width:100%; height:100%; object-fit:cover; filter:sepia(0.2) saturate(1.05) contrast(1.03);}
   .hero-eyebrow{
     font-size:0.72rem; letter-spacing:0.18em; text-transform:uppercase;
     color:var(--maroon); margin-bottom:18px; display:flex; align-items:center; gap:10px;
@@ -143,13 +149,18 @@
     display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; margin-top:30px;
   }
   .gallery-item{
-    aspect-ratio:3/4; background:linear-gradient(135deg,#d8cfb8,#b9ab8a);
-    border-radius:2px; position:relative; overflow:hidden; display:flex; align-items:flex-end; padding:16px;
+    aspect-ratio:3/4; border-radius:2px; position:relative; overflow:hidden;
+    display:flex; align-items:flex-end; padding:16px;
+    box-shadow: inset 0 0 0 1px rgba(0,0,0,0.08);
   }
-  .gallery-item span{color:#2a2620; font-size:0.78rem; font-weight:500; background:rgba(239,232,216,0.85); padding:4px 10px;}
-  .gallery-item:nth-child(2n){background:linear-gradient(135deg,#c8b6a6,#8f7768);}
-  .gallery-item:nth-child(3n){background:linear-gradient(135deg,#93848f,#3f3540);}
-  .gallery-item:nth-child(3n) span{color:#EFE8D8; background:rgba(28,27,25,0.55);}
+  .gallery-item img{
+    position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+    filter:sepia(0.25) saturate(1.05) contrast(1.02);
+  }
+  .gallery-item span{
+    position:relative; z-index:2; color:#EFE8D8; font-size:0.78rem; font-weight:500;
+    background:rgba(28,27,25,0.6); padding:4px 10px;
+  }
 
   /* Contact */
   .contact-wrap{
@@ -196,8 +207,35 @@
 
   ::selection{background:var(--brass); color:var(--ivory);}
   a, button{-webkit-tap-highlight-color:transparent;}
+
+  /* Scroll reveal — stitched-in effect */
+  .reveal{
+    opacity:0; transform:translateY(28px);
+    transition:opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.in{opacity:1; transform:translateY(0);}
+  .reveal-stagger.in .card,
+  .reveal-stagger.in .gallery-item,
+  .reveal-stagger.in .swatch{
+    animation:stitchIn 0.55s ease forwards;
+  }
+  .reveal-stagger .card, .reveal-stagger .gallery-item, .reveal-stagger .swatch{opacity:0;}
+  .reveal-stagger.in .card:nth-child(1),.reveal-stagger.in .gallery-item:nth-child(1),.reveal-stagger.in .swatch:nth-child(1){animation-delay:0.02s;}
+  .reveal-stagger.in .card:nth-child(2),.reveal-stagger.in .gallery-item:nth-child(2),.reveal-stagger.in .swatch:nth-child(2){animation-delay:0.09s;}
+  .reveal-stagger.in .card:nth-child(3),.reveal-stagger.in .gallery-item:nth-child(3),.reveal-stagger.in .swatch:nth-child(3){animation-delay:0.16s;}
+  .reveal-stagger.in .card:nth-child(4),.reveal-stagger.in .gallery-item:nth-child(4),.reveal-stagger.in .swatch:nth-child(4){animation-delay:0.23s;}
+  .reveal-stagger.in .card:nth-child(5),.reveal-stagger.in .gallery-item:nth-child(5),.reveal-stagger.in .swatch:nth-child(5){animation-delay:0.30s;}
+  .reveal-stagger.in .card:nth-child(6),.reveal-stagger.in .gallery-item:nth-child(6),.reveal-stagger.in .swatch:nth-child(6){animation-delay:0.37s;}
+  .reveal-stagger.in .card:nth-child(7),.reveal-stagger.in .swatch:nth-child(7){animation-delay:0.44s;}
+  .reveal-stagger.in .card:nth-child(8),.reveal-stagger.in .swatch:nth-child(8){animation-delay:0.51s;}
+  @keyframes stitchIn{
+    from{opacity:0; transform:translateY(22px) scale(0.98);}
+    to{opacity:1; transform:translateY(0) scale(1);}
+  }
+
   @media (prefers-reduced-motion: reduce){
     *{animation-duration:0.01ms !important; transition-duration:0.01ms !important;}
+    .reveal, .reveal-stagger .card, .reveal-stagger .gallery-item, .reveal-stagger .swatch{opacity:1 !important; transform:none !important;}
   }
 </style>
 </head>
@@ -212,11 +250,11 @@
     <button class="nav-toggle" id="navToggle" aria-label="Menu">☰</button>
     <nav>
       <ul id="navList">
-        <li><a data-tab="home" class="active">Home</a></li>
-        <li><a data-tab="services">Services</a></li>
-        <li><a data-tab="fabrics">Fabrics</a></li>
-        <li><a data-tab="gallery">Gallery</a></li>
-        <li><a data-tab="contact">Contact</a></li>
+        <li><a href="#home" data-tab="home" class="active">Home</a></li>
+        <li><a href="#services" data-tab="services">Services</a></li>
+        <li><a href="#fabrics" data-tab="fabrics">Fabrics</a></li>
+        <li><a href="#gallery" data-tab="gallery">Gallery</a></li>
+        <li><a href="#contact" data-tab="contact">Contact</a></li>
       </ul>
     </nav>
   </div>
@@ -225,17 +263,24 @@
 <main>
 
   <!-- HOME -->
-  <section id="home" class="active">
+  <section id="home">
     <div class="hero">
-      <div class="hero-eyebrow">Bespoke tailoring, Karachi</div>
-      <h2>Sili hui shaan,<br><em>naapi hui</em> perfection.</h2>
-      <p class="lede">Har stitch aapke naap se, har fabric aapki pasand se. Cassiano mein hum sirf kapray nahi silte — aapki shakhsiyat ko tailor karte hain.</p>
-      <div class="hero-cta">
-        <a class="btn btn-primary" href="#" data-tab-link="contact">Book Your Fitting</a>
-        <a class="btn btn-ghost" href="#" data-tab-link="fabrics">Explore Fabrics</a>
+      <div class="hero-grid">
+        <div>
+          <div class="hero-eyebrow">Bespoke tailoring, Karachi</div>
+          <h2>Sili hui shaan,<br><em>naapi hui</em> perfection.</h2>
+          <p class="lede">Har stitch aapke naap se, har fabric aapki pasand se. Cassiano mein hum sirf kapray nahi silte — aapki shakhsiyat ko tailor karte hain.</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#contact">Book Your Fitting</a>
+            <a class="btn btn-ghost" href="#fabrics">Explore Fabrics</a>
+          </div>
+        </div>
+        <div class="hero-photo" style="background:#1C1B19;">
+          <img src="https://images.unsplash.com/photo-1584184924103-e310d9dc82fc?fm=jpg&q=70&w=900&fit=crop" alt="Bespoke suit" loading="eager">
+        </div>
       </div>
 
-      <div class="measure-strip">
+      <div class="measure-strip reveal">
         <div><strong>12+</strong>Saal ka tajurba</div>
         <div><strong>3-Piece</strong>Suit se Shalwar Kameez tak</div>
         <div><strong>48hr</strong>Rush order fitting</div>
@@ -247,7 +292,7 @@
       <div class="tag">Kyun Cassiano</div>
       <h2>Har naap, ek kahani</h2>
     </div>
-    <div class="grid">
+    <div class="grid reveal-stagger">
       <div class="card">
         <div class="num mono">01</div>
         <h3>Ghar baithe naap</h3>
@@ -272,7 +317,7 @@
       <div class="tag">Services</div>
       <h2>Har mauqay ke liye tailoring</h2>
     </div>
-    <div class="grid">
+    <div class="grid reveal-stagger">
       <div class="card"><div class="num mono">A</div><h3>Formal Suits</h3><p>2-piece aur 3-piece suits — office, shaadi ya interview ke liye, sharp fitting ke sath.</p></div>
       <div class="card"><div class="num mono">B</div><h3>Shalwar Kameez</h3><p>Casual se lekar eid aur shaadi wali stitching tak — traditional cut, modern finish.</p></div>
       <div class="card"><div class="num mono">C</div><h3>Sherwani &amp; Waskat</h3><p>Baraat aur mehendi ke liye khaas design, hand-embroidery ka option bhi available.</p></div>
@@ -289,7 +334,7 @@
       <h2>Chuo, dekho, phir chuno</h2>
     </div>
     <p style="max-width:520px; color:#514c45; font-size:0.95rem; line-height:1.6;">Har fabric ka apna mizaj hota hai — kuch garmi ke liye halka, kuch sardi ke liye garam, kuch sirf shaan ke liye. Neeche kuch popular categories hain, dukaan pe aakar poora range dekh sakte hain.</p>
-    <div class="swatch-row">
+    <div class="swatch-row reveal-stagger">
       <div class="swatch"><div class="chip" style="background:#2b2f3a;"></div><span>Navy Wool</span></div>
       <div class="swatch"><div class="chip" style="background:#4a3a2e;"></div><span>Chestnut Tweed</span></div>
       <div class="swatch"><div class="chip" style="background:#e7ddc9;"></div><span>Ivory Linen</span></div>
@@ -307,15 +352,33 @@
       <div class="tag">Our Work</div>
       <h2>Kuch recent kaam</h2>
     </div>
-    <div class="gallery-grid">
-      <div class="gallery-item"><span>Groom Sherwani</span></div>
-      <div class="gallery-item"><span>3-Piece Suit</span></div>
-      <div class="gallery-item"><span>Eid Shalwar Kameez</span></div>
-      <div class="gallery-item"><span>Office Formal</span></div>
-      <div class="gallery-item"><span>Waskat Set</span></div>
-      <div class="gallery-item"><span>Wedding Guest Outfit</span></div>
+    <div class="gallery-grid reveal-stagger">
+      <div class="gallery-item" style="background:#2b1f22;">
+        <img src="https://images.unsplash.com/photo-1739797725182-9823eace187e?fm=jpg&q=65&w=600&fit=crop" alt="Groom Sherwani" loading="lazy">
+        <span>Groom Sherwani</span>
+      </div>
+      <div class="gallery-item" style="background:#1e2430;">
+        <img src="https://images.unsplash.com/photo-1584184924103-e310d9dc82fc?fm=jpg&q=65&w=600&fit=crop" alt="3-Piece Suit" loading="lazy">
+        <span>3-Piece Suit</span>
+      </div>
+      <div class="gallery-item" style="background:#2e2a1c;">
+        <img src="https://images.unsplash.com/photo-1695716633414-00c72503fc9b?fm=jpg&q=65&w=600&fit=crop" alt="Eid Shalwar Kameez" loading="lazy">
+        <span>Eid Shalwar Kameez</span>
+      </div>
+      <div class="gallery-item" style="background:#232323;">
+        <img src="https://images.unsplash.com/photo-1739797725062-87f41f9e3d46?fm=jpg&q=65&w=600&fit=crop" alt="Office Formal" loading="lazy">
+        <span>Office Formal</span>
+      </div>
+      <div class="gallery-item" style="background:#2a2020;">
+        <img src="https://images.unsplash.com/photo-1624855538737-e49987b57f55?fm=jpg&q=65&w=600&fit=crop" alt="Waskat Set" loading="lazy">
+        <span>Waskat Set</span>
+      </div>
+      <div class="gallery-item" style="background:#241f2c;">
+        <img src="https://images.unsplash.com/photo-1753164597544-a2736833357e?fm=jpg&q=65&w=600&fit=crop" alt="Wedding Guest Outfit" loading="lazy">
+        <span>Wedding Guest Outfit</span>
+      </div>
     </div>
-    <p style="margin-top:22px; font-size:0.8rem; color:var(--stone);">* Actual photos WhatsApp par bhej sakte hain — yeh placeholders hain, apni photos add karwane ke liye tailor se contact karein.</p>
+    <p style="margin-top:22px; font-size:0.8rem; color:var(--stone);">* Ye demo photos hain — apni asli kaam ki tasveerein tailor se WhatsApp karke yahan lagwa sakte ho.</p>
   </section>
 
   <!-- CONTACT -->
@@ -324,7 +387,7 @@
       <div class="tag">Get In Touch</div>
       <h2>Apni fitting book karayein</h2>
     </div>
-    <div class="contact-wrap">
+    <div class="contact-wrap reveal">
       <div class="contact-card">
         <h3>Inquiry bhejein</h3>
         <p class="desc">Form bharein, hum WhatsApp ya call par 24 ghantay mein contact karenge.</p>
@@ -356,64 +419,4 @@
         </form>
       </div>
       <div class="info-block">
-        <div class="info-line"><div class="k">Location</div><div class="v">Karachi, Pakistan</div></div>
-        <div class="info-line"><div class="k">WhatsApp</div><div class="v">+92 3XX XXXXXXX</div></div>
-        <div class="info-line"><div class="k">Timing</div><div class="v">Mon–Sat, 11:00 AM – 9:00 PM</div></div>
-        <div class="info-line"><div class="k">Delivery</div><div class="v">3–7 din (normal) · 48hrs (rush)</div></div>
-        <p style="margin-top:24px; font-size:0.85rem; color:#514c45; line-height:1.6;">Number aur location apni actual details se replace kar lein — yeh sirf placeholder hai.</p>
-      </div>
-    </div>
-  </section>
-
-</main>
-
-<footer>
-  <div class="stitch"><span></span><svg viewBox="0 0 24 24" fill="none" stroke="#8B8478" stroke-width="1.4"><path d="M4 12 L20 12 M4 12 L8 8 M4 12 L8 16"/></svg><span></span></div>
-  © 2026 Cassiano Fabric and Tailors, Karachi. Har fitting, ek wada.
-</footer>
-
-<a class="wa-float" id="waFloat" href="https://wa.me/923000000000?text=Assalam%20o%20Alaikum%2C%20mujhe%20apni%20stitching%20ke%20baray%20mein%20maloomat%20chahiye." target="_blank" rel="noopener">
-  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 6.3A8.86 8.86 0 0 0 12 4a8.9 8.9 0 0 0-7.6 13.4L3 21l3.7-1.3A8.9 8.9 0 0 0 12 21a8.9 8.9 0 0 0 5.6-15.7ZM12 19.3a7.3 7.3 0 0 1-3.7-1l-.3-.2-2.7 1 .9-2.6-.2-.3A7.3 7.3 0 1 1 12 19.3Zm4-5.4c-.2-.1-1.3-.6-1.5-.7-.2-.1-.3-.1-.5.1s-.6.7-.7.8-.3.2-.5.1a6 6 0 0 1-1.8-1.1 6.6 6.6 0 0 1-1.2-1.5c-.1-.2 0-.3.1-.4l.3-.4.2-.3a.5.5 0 0 0 0-.4c0-.1-.5-1.2-.7-1.7-.2-.4-.4-.4-.5-.4h-.5a.9.9 0 0 0-.6.3 2.7 2.7 0 0 0-.9 2 4.7 4.7 0 0 0 1 2.5 10.8 10.8 0 0 0 4.1 3.6c.6.2 1 .4 1.4.5a3.3 3.3 0 0 0 1.5.1 2.5 2.5 0 0 0 1.6-1.1 2 2 0 0 0 .1-1.1c-.1-.1-.2-.2-.4-.3Z"/></svg>
-  WhatsApp
-</a>
-
-<script>
-  const tabs = document.querySelectorAll('nav a[data-tab]');
-  const sections = document.querySelectorAll('main section');
-  const navList = document.getElementById('navList');
-  const navToggle = document.getElementById('navToggle');
-
-  function showTab(id){
-    sections.forEach(s => s.classList.toggle('active', s.id === id));
-    tabs.forEach(t => t.classList.toggle('active', t.dataset.tab === id));
-    navList.classList.remove('open');
-    window.scrollTo({top:0, behavior:'smooth'});
-  }
-
-  tabs.forEach(t => t.addEventListener('click', (e) => {
-    e.preventDefault();
-    showTab(t.dataset.tab);
-  }));
-
-  document.querySelectorAll('[data-tab-link]').forEach(el => {
-    el.addEventListener('click', (e) => {
-      e.preventDefault();
-      showTab(el.dataset.tabLink);
-    });
-  });
-
-  navToggle.addEventListener('click', () => navList.classList.toggle('open'));
-
-  document.getElementById('inquiryForm').addEventListener('submit', function(e){
-    e.preventDefault();
-    const name = document.getElementById('name').value;
-    const phone = document.getElementById('phone').value;
-    const service = document.getElementById('service').value;
-    const msg = document.getElementById('msg').value;
-    const text = `Assalam o Alaikum, mera naam ${name} hai.%0AService: ${service}%0APhone: ${phone}%0AMessage: ${msg}`;
-    window.open(`https://wa.me/923000000000?text=${text}`, '_blank');
-  });
-</script>
-
-</body>
-</html>
+    
